@@ -22,6 +22,15 @@ Itens com `videoUrl` vazio não aparecem no site. Para vídeo deitado (16:9), ad
 
 O clipe da tela inicial (`burger-hero.mp4`) é uma versão curta, sem áudio e mais leve do vídeo do burger.
 
+## Conferir o design antes de publicar
+
+O site traz o [Olho Clínico](https://github.com/ailsonjrf/olho-clinico) (licença MIT), que mostra o nome de cada parte da tela e aponta problemas como texto apagado, botão pequeno e conteúdo que passa da largura.
+
+1. Na pasta do projeto, rode `python3 -m http.server 8000` e abra http://localhost:8000.
+2. Clique no olho no canto da tela ou use `Alt+X`. Para conferir o celular, diminua a largura da janela.
+
+Ele só mostra prévias, não altera arquivos. Só carrega em `localhost`, e o `.vercelignore` deixa a pasta fora do site publicado.
+
 ## Publicar na Vercel
 
 1. Conecte este repositório em [vercel.com/new](https://vercel.com/new).

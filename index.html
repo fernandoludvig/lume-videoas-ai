@@ -187,5 +187,15 @@
 
     <script src="config.js"></script>
     <script src="app.js"></script>
+
+    <!-- Olho Clínico: inspetor de design. Só carrega no computador de quem edita, nunca no site publicado -->
+    <script>
+      if (["localhost", "127.0.0.1"].includes(location.hostname)) {
+        const olho = document.createElement("script");
+        olho.src = "olho-clinico/olho-clinico.unico.js";
+        olho.dataset.atalho = "Alt+X";
+        document.body.append(olho);
+      }
+    </script>
   </body>
 </html>
