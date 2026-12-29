@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lume Vídeos IA — Vídeos que vendem para negócios locais em 2 dias</title>
+    <meta
+      name="description"
+      content="Vídeos curtos verticais (9:16) para restaurantes, hamburguerias, confeitarias, pizzarias e negócios locais. Você aprova a amostra grátis de 10s antes de pagar."
+    />
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Lume Vídeos IA" />
+    <meta
+      property="og:title"
+      content="Lume Vídeos IA — Vídeo que vende. Feito em 2 dias."
+    />
+    <meta
+      property="og:description"
+      content="Vídeos curtos para restaurantes, hamburguerias, confeitarias e negócios locais. Você aprova a amostra grátis de 10s antes de pagar o completo."
+    />
+    <meta property="og:image" content="assets/images/logo-lume.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Lume Vídeos IA — Vídeo que vende. Feito em 2 dias."
+    />
+    <meta
+      name="twitter:description"
+      content="Vídeos curtos para negócios locais em 2 dias. Amostra grátis de 10 segundos antes de pagar."
+    />
+    <meta name="twitter:image" content="assets/images/logo-lume.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Typography: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- 1. HEADER FIXO FINO -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#topo" class="brand" aria-label="Lume Vídeos IA — Início">
+          <span class="brand-mark" aria-hidden="true">
+            <img
+              src="assets/images/logo-lume.jpg"
+              alt=""
+              width="34"
+              height="34"
+              decoding="async"
+            />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">LUME</span>
+            <span class="brand-sub">VÍDEOS IA</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#videos">Vídeos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#precos">Preços</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            id="header-whatsapp-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold btn-sm"
+          >
+            <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.07c-.24.68-1.42 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4"
+              />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav class="mobile-nav" aria-label="Navegação mobile">
+          <a href="#videos">Vídeos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#precos">Preços</a>
+          <a href="#contato">Contato</a>
+          <a
+            id="mobile-whatsapp-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold btn-full"
+          >
+            Pedir amostra grátis no WhatsApp
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- 2. HERO TELA CHEIA -->
+      <section class="hero" id="topo" aria-label="Apresentação">
+        <div class="hero-media" aria-hidden="true">
+          <div class="hero-video-frame" id="hero-video-frame">
+            <img
+              id="hero-poster-fallback"
+              class="hero-poster-fallback"
+              src="assets/images/poster-burger.jpg"
+              alt=""
+              fetchpriority="high"
+            />
+            <video
+              id="hero-video"
+              class="hero-video"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="metadata"
+              poster="assets/images/poster-burger.jpg"
+            ></video>
+          </div>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-title">
+              Vídeo que vende.<br />
+              <span class="hero-title-accent">Feito em 2 dias.</span>
+            </h1>
+
+            <p class="hero-subtitle" id="hero-subtitle">
+              Vídeos curtos com IA para restaurantes, hamburguerias, confeitarias e
+              negócios locais. Você aprova a amostra antes de pagar o completo.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#videos" class="btn btn-outline btn-lg" id="hero-cta-secondary">
+                Ver vídeos
+                <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 4v12m0 0-4.5-4.5M10 16l4.5-4.5"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold btn-lg"
+                id="hero-cta-primary"
+              >
+                Pedir amostra grátis
+              </a>
+            </div>
+
+            <ul class="hero-specs" id="hero-specs" aria-label="Diferenciais"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE FINO DE NICHOS -->
+      <section class="marquee-band" aria-label="Nichos atendidos">
+        <div class="marquee-viewport">
+          <div class="marquee-track" id="marquee-track"></div>
+        </div>
+      </section>
+
+      <!-- 3. GALERIA "VÍDEOS RECENTES" -->
+      <section class="section section-gallery" id="videos" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-eyebrow">Portfólio</p>
+              <h2 class="section-title" id="gallery-heading">Vídeos recentes</h2>
+            </div>
+            <div class="gallery-filters" id="gallery-filters" role="tablist" aria-label="Filtrar por nicho"></div>
+          </div>
+
+          <div class="masonry-grid" id="video-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. COMO FUNCIONA (3 PASSOS NUMERADOS) -->
+      <section class="section section-steps" id="como-funciona" aria-labelledby="steps-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-eyebrow">Processo direto</p>
+              <h2 class="section-title" id="steps-heading">Como funciona</h2>
+            </div>
+            <p class="section-lead">
+              Sem reunião longa, sem equipe no seu salão. Você envia as fotos pelo
+              WhatsApp e aprova antes de pagar.
+            </p>
+          </div>
+
+          <ol class="steps-grid" id="steps-grid"></ol>
+        </div>
+      </section>
+
+      <!-- 5. PREÇOS (3 CARDS LIMPOS) -->
+      <section class="section section-pricing" id="precos" aria-labelledby="pricing-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-eyebrow">Investimento</p>
+              <h2 class="section-title" id="pricing-heading">Preços claros</h2>
+            </div>
+            <p class="section-lead">
+              Todos os formatos começam pela amostra grátis de 10 segundos. Pagamento
+              no Pix após a aprovação.
+            </p>
+          </div>
+
+          <div class="pricing-grid" id="pricing-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. PROVA SOCIAL SIMPLES (PLACEHOLDERS EDITÁVEIS) -->
+      <section class="section section-proof" aria-labelledby="proof-heading">
+        <div class="container">
+          <div class="proof-panel reveal">
+            <div class="proof-metrics" id="proof-metrics"></div>
+            <div class="proof-regions">
+              <p class="proof-regions-label" id="proof-regions-label">
+                Bairros e regiões atendidas
+              </p>
+              <ul class="regions-list" id="regions-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ CURTO -->
+      <section class="section section-faq" id="faq" aria-labelledby="faq-heading">
+        <div class="container faq-layout">
+          <div class="faq-intro reveal">
+            <p class="section-eyebrow">Dúvidas rápidas</p>
+            <h2 class="section-title" id="faq-heading">Perguntas frequentes</h2>
+            <p class="section-lead">
+              O essencial para você pedir sua primeira amostra sem perder tempo.
+            </p>
+          </div>
+
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- 8. CTA FINAL GRANDE -->
+      <section class="section section-cta" id="contato" aria-labelledby="cta-heading">
+        <div class="container">
+          <div class="cta-block reveal">
+            <p class="section-eyebrow">Teste sem compromisso</p>
+            <h2 class="cta-title" id="cta-heading">
+              Mande 3 fotos do seu negócio.<br />
+              Receba uma amostra de 10s grátis.
+            </h2>
+            <p class="cta-subtitle">
+              Se gostar, aprova no Pix e recebe o vídeo completo de 30 segundos em alta
+              definição.
+            </p>
+            <div class="cta-actions">
+              <a
+                id="final-whatsapp-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold btn-xl"
+              >
+                <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.07c-.24.68-1.42 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4"
+                  />
+                </svg>
+                <span>Pedir amostra grátis no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#topo" class="brand" aria-label="Voltar ao topo">
+            <span class="brand-mark" aria-hidden="true">
+              <img
+                src="assets/images/logo-lume.jpg"
+                alt=""
+                width="30"
+                height="30"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">LUME</span>
+              <span class="brand-sub">VÍDEOS IA</span>
+            </span>
+          </a>
+          <p class="footer-tagline" id="footer-tagline">
+            Produção de vídeos curtos para negócios locais.
+          </p>
+        </div>
+
+        <div class="footer-links" id="footer-links"></div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Lume Vídeos IA. Todos os direitos reservados.</p>
+        <p class="footer-note">Brasil</p>
+      </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
