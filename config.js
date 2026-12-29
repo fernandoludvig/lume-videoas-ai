@@ -61,7 +61,7 @@ window.LUME_CONFIG = {
       title: "Pepperoni no forno a lenha",
       niche: "Pizzaria",
       duration: "10 segundos",
-      videoUrl: "assets/videos/pizza.mp4",
+      videoUrl: "assets/videos/pizza-lume.mp4",
       posterUrl: "assets/images/pizza-principal.jpg",
       sourceImages: [
         { src: "assets/images/pizza-principal.jpg", label: "Foto da fatia" },
