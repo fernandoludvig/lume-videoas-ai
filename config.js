@@ -76,12 +76,16 @@ window.LUME_CONFIG = {
     },
     {
       id: "pizzaria-forno-lenha",
-      title: "Napolitana no Forno a Lenha",
+      title: "Pepperoni no Forno a Lenha",
       niche: "Pizzaria",
-      duration: "0:30",
-      videoUrl: "",
-      posterUrl: "assets/images/poster-pizzaria.jpg",
+      duration: "0:08",
+      videoUrl: "assets/videos/pizza.mp4",
+      posterUrl: "assets/images/pizza-principal.jpg",
       featured: false,
+      sourceImages: [
+        { src: "assets/images/pizza-principal.jpg", label: "Foto 01 · Fatia" },
+        { src: "assets/images/pizza-no-forno.jpg", label: "Foto 02 · Forno" },
+      ],
     },
     {
       id: "confeitaria-ganache",

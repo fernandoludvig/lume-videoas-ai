@@ -208,7 +208,7 @@
               role="button"
               tabindex="0"
               aria-label="${item.title} — ${item.niche}. ${
-                hasVideoSrc ? "Clique para reproduzir ou pausar" : "Prévia visual"
+                hasVideoSrc ? "Clique para abrir o vídeo completo com som" : "Prévia visual"
               }"
               data-has-src="${hasVideoSrc}"
             >
@@ -411,26 +411,137 @@
         playCardVideo(frame, video);
       });
 
-      // Clique ou Enter/Espaço alterna play/pause
-      const togglePlay = () => {
+      // Clique ou Enter/Espaço abre o vídeo completo com opção de som
+      const openFull = () => {
         if (frame.dataset.videoBroken === "true") return;
-        if (video.paused) {
-          frame.dataset.userPaused = "false";
-          playCardVideo(frame, video);
-        } else {
-          frame.dataset.userPaused = "true";
-          pauseCardVideo(frame, video);
-        }
+        const card = frame.closest(".video-card");
+        const videoId = card ? card.dataset.videoId : null;
+        const item = cfg.videos.find((v) => v.id === videoId);
+        if (!item || !item.videoUrl) return;
+        openVideoModal(item, video);
       };
 
-      frame.addEventListener("click", togglePlay);
+      frame.addEventListener("click", openFull);
       frame.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          togglePlay();
+          openFull();
         }
       });
     });
+  }
+
+  let videoModalEl = null;
+  let activeSourceVideo = null;
+
+  const SOUND_ON_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02ZM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77Z"/></svg>';
+  const SOUND_OFF_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63Zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71ZM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3ZM12 4 9.91 6.09 12 8.18V4Z"/></svg>';
+
+  function ensureVideoModal() {
+    if (videoModalEl) return videoModalEl;
+    videoModalEl = document.createElement("div");
+    videoModalEl.className = "video-lightbox";
+    videoModalEl.hidden = true;
+    videoModalEl.setAttribute("role", "dialog");
+    videoModalEl.setAttribute("aria-modal", "true");
+    videoModalEl.setAttribute("aria-label", "Visualizador de vídeo completo");
+    videoModalEl.innerHTML = `
+      <div class="video-lightbox-dialog">
+        <div class="video-lightbox-header">
+          <div class="video-lightbox-meta">
+            <h3 class="video-lightbox-title"></h3>
+            <p class="video-lightbox-niche"></p>
+          </div>
+          <div class="video-lightbox-actions">
+            <button type="button" class="video-lightbox-btn" data-sound-toggle aria-label="Alternar som"></button>
+            <button type="button" class="video-lightbox-btn" data-close-modal>Fechar</button>
+          </div>
+        </div>
+        <div class="video-lightbox-stage">
+          <video class="video-lightbox-player" controls playsinline loop></video>
+        </div>
+      </div>
+    `;
+
+    const player = videoModalEl.querySelector(".video-lightbox-player");
+    const soundBtn = videoModalEl.querySelector("[data-sound-toggle]");
+
+    const syncSoundBtn = () => {
+      const muted = player.muted;
+      soundBtn.classList.toggle("is-active", !muted);
+      soundBtn.innerHTML = muted
+        ? `${SOUND_OFF_ICON}<span>Sem som</span>`
+        : `${SOUND_ON_ICON}<span>Som</span>`;
+    };
+
+    soundBtn.addEventListener("click", () => {
+      player.muted = !player.muted;
+      syncSoundBtn();
+    });
+
+    player.addEventListener("volumechange", syncSoundBtn);
+
+    const close = () => {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+      videoModalEl.hidden = true;
+      document.body.style.overflow = "";
+      if (activeSourceVideo && !prefersReducedMotion) {
+        activeSourceVideo.play().catch(() => {});
+      }
+      activeSourceVideo = null;
+    };
+
+    videoModalEl.addEventListener("click", (e) => {
+      if (e.target === videoModalEl || e.target.closest("[data-close-modal]")) {
+        close();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !videoModalEl.hidden) close();
+    });
+
+    videoModalEl._syncSoundBtn = syncSoundBtn;
+    document.body.appendChild(videoModalEl);
+    return videoModalEl;
+  }
+
+  function openVideoModal(item, sourceVideo) {
+    const modal = ensureVideoModal();
+    const player = modal.querySelector(".video-lightbox-player");
+    const titleEl = modal.querySelector(".video-lightbox-title");
+    const nicheEl = modal.querySelector(".video-lightbox-niche");
+
+    if (sourceVideo) {
+      activeSourceVideo = sourceVideo;
+      sourceVideo.pause();
+    }
+
+    titleEl.textContent = item.title || "";
+    nicheEl.textContent = item.niche || "";
+    player.poster = item.posterUrl || "";
+    player.src = item.videoUrl;
+    player.currentTime = 0;
+    // Inicia com som ligado porque foi aberto por clique direto do usuário
+    player.muted = false;
+    modal._syncSoundBtn();
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    const playPromise = player.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // Fallback caso o navegador bloqueie áudio automático
+        player.muted = true;
+        modal._syncSoundBtn();
+        player.play().catch(() => {});
+      });
+    }
   }
 
   function playCardVideo(frame, video) {
