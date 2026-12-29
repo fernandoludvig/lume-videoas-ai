@@ -1,19 +1,15 @@
 /**
  * ============================================================================
- * LUME VÍDEOS IA — ARQUIVO ÚNICO DE CONFIGURAÇÃO
+ * LUME VÍDEOS IA: ARQUIVO ÚNICO DE CONFIGURAÇÃO
  * ============================================================================
- * Edite aqui seus vídeos, preços, WhatsApp, redes sociais, bairros atendidos
- * e perguntas frequentes. Não precisa alterar HTML nem CSS.
+ * Edite aqui seus vídeos, preços, WhatsApp, redes sociais e perguntas
+ * frequentes. Não precisa alterar HTML nem CSS.
  */
 
 window.LUME_CONFIG = {
   // 1. IDENTIDADE E CONTATO
   brand: {
-    name: "LUME VÍDEOS IA",
-    shortName: "LUME",
-    subName: "VÍDEOS IA",
-    logoImage: "assets/images/logo-lume.jpg",
-    tagline: "Produção de vídeos curtos para negócios locais.",
+    tagline: "Vídeos curtos para quem vende comida.",
   },
 
   contact: {
@@ -30,197 +26,134 @@ window.LUME_CONFIG = {
     tiktokUrl: "https://tiktok.com/@lumevideosia",
   },
 
-  // 2. HERO (TELA INICIAL)
+  // 2. TELA INICIAL
   hero: {
-    titleLine1: "Vídeo que vende.",
-    titleLine2: "Feito em 2 dias.",
+    title: "Você manda a foto do prato. A gente devolve o vídeo.",
     subtitle:
-      "Vídeos curtos com IA para restaurantes, hamburguerias, confeitarias e negócios locais. Você aprova a amostra antes de pagar o completo.",
+      "Vídeo vertical de 30 segundos para Reels, TikTok e Status, feito com IA a partir das fotos que já estão no seu celular. A amostra de 10 segundos é grátis.",
     ctaPrimary: "Pedir amostra grátis",
-    ctaSecondary: "Ver vídeos",
-    // Vídeo vertical (9:16) em loop mudo no fundo do hero.
-    backgroundVideo: "assets/videos/burger.mp4",
-    backgroundPoster: "assets/images/burger-principal.jpg",
-    metaSpecs: [
-      "Formato 9:16",
-      "Amostra 10s grátis",
-      "Entrega em 48h",
-    ],
+    ctaSecondary: "Ver exemplos",
+    // Clipe vertical (9:16), mudo e leve. Fica ao lado da foto que deu origem a ele.
+    video: "assets/videos/burger-hero.mp4",
+    poster: "assets/images/burger-hero.jpg",
+    sourcePhoto: "assets/images/burger-principal.jpg",
   },
 
-  // 3. FAIXA DE NICHOS (MARQUEE)
-  niches: [
-    "Hamburgueria",
-    "Pizzaria",
-    "Confeitaria",
-  ],
-
-  // 4. GALERIA "VÍDEOS RECENTES"
-  // Para adicionar um vídeo novo, basta duplicar um bloco abaixo e informar
-  // o caminho do arquivo .mp4 em `videoUrl` e a capa em `posterUrl`.
-  // Opcional: adicione `sourceImages` para mostrar as fotos originais usadas no vídeo.
-  // Deixe `videoUrl: ""` nos slots que ainda estão aguardando vídeo.
+  // 3. EXEMPLOS
+  // Para adicionar um vídeo, duplique um bloco e informe o .mp4 em `videoUrl`,
+  // a capa em `posterUrl` e as fotos originais em `sourceImages`.
+  // Itens com `videoUrl: ""` ficam guardados aqui e não aparecem no site.
   videos: [
     {
       id: "burger-artesanal",
-      title: "Smash Burger Duplo",
+      title: "Smash burger duplo",
       niche: "Hamburgueria",
-      duration: "0:08",
+      duration: "10 segundos",
       videoUrl: "assets/videos/burger.mp4",
       posterUrl: "assets/images/burger-principal.jpg",
-      featured: true,
       sourceImages: [
-        { src: "assets/images/burger-principal.jpg", label: "Foto 01 · Burger" },
-        { src: "assets/images/burger-camadas.jpg", label: "Foto 02 · Camadas" },
+        { src: "assets/images/burger-principal.jpg", label: "Foto do burger pronto" },
+        { src: "assets/images/burger-camadas.jpg", label: "Foto das camadas" },
       ],
     },
     {
       id: "pizzaria-forno-lenha",
-      title: "Pepperoni no Forno a Lenha",
+      title: "Pepperoni no forno a lenha",
       niche: "Pizzaria",
-      duration: "0:08",
+      duration: "10 segundos",
       videoUrl: "assets/videos/pizza.mp4",
       posterUrl: "assets/images/pizza-principal.jpg",
-      featured: false,
       sourceImages: [
-        { src: "assets/images/pizza-principal.jpg", label: "Foto 01 · Fatia" },
-        { src: "assets/images/pizza-no-forno.jpg", label: "Foto 02 · Forno" },
+        { src: "assets/images/pizza-principal.jpg", label: "Foto da fatia" },
+        { src: "assets/images/pizza-no-forno.jpg", label: "Foto no forno" },
       ],
     },
     {
       id: "confeitaria-ganache",
-      title: "Fatia Ganache & Caramelo",
+      title: "Bolo com ganache e caramelo",
       niche: "Confeitaria",
-      duration: "0:30",
+      duration: "",
       videoUrl: "",
       posterUrl: "assets/images/poster-confeitaria.jpg",
-      featured: false,
     },
   ],
 
-  // 5. COMO FUNCIONA (3 PASSOS)
+  // 4. COMO FUNCIONA
   steps: [
     {
-      number: "01",
-      title: "Você manda fotos do seu negócio.",
+      title: "Mande as fotos",
       description:
-        "Pode enviar direto pelo WhatsApp, tiradas do celular mesmo. Pratos, fachada, ambiente ou produto.",
+        "Pelo WhatsApp mesmo, tiradas do celular. Três já bastam: o prato, o balcão, o forno, o que você quiser mostrar.",
     },
     {
-      number: "02",
-      title: "Recebe amostra de 10 segundos grátis.",
+      title: "Veja a amostra",
       description:
-        "Em até 2 dias você assiste à prévia pronta com movimento real, ritmo e iluminação de comercial.",
+        "Em até 2 dias úteis chegam 10 segundos prontos, com o seu produto. Não custa nada.",
     },
     {
-      number: "03",
-      title: "Aprovou, paga no Pix e recebe vídeo completo de 30 segundos.",
+      title: "Gostou? Aí você paga",
       description:
-        "Sem contrato e sem risco. Você só paga depois de ver e aprovar a amostra do seu próprio negócio.",
+        "Faz o Pix e recebe o vídeo completo, de 30 segundos, no mesmo dia. Não gostou, não paga.",
     },
   ],
 
-  // 6. PREÇOS (3 PLANOS)
+  // 5. PREÇOS
   pricing: [
     {
-      id: "avulso",
-      name: "Vídeo avulso",
-      quantity: "1 vídeo completo",
+      name: "Um vídeo",
       price: "R$ 50",
-      unitNote: "Pagamento único no Pix",
-      highlighted: false,
-      badge: "",
-      features: [
-        "1 vídeo vertical 9:16 de 30 segundos",
-        "Amostra grátis de 10 segundos antes de pagar",
-        "Entrega em até 2 dias úteis",
-        "Pronto para Reels, TikTok e Shorts",
-      ],
-      ctaText: "Pedir amostra grátis",
+      unitNote: "",
+      description: "Para um lançamento, uma promoção ou só para experimentar.",
+      ctaText: "Pedir um vídeo",
       whatsappMessage:
-        "Olá! Tenho interesse no Vídeo Avulso (R$ 50) e quero pedir minha amostra grátis de 10s.",
+        "Olá! Tenho interesse em um vídeo avulso (R$ 50) e quero pedir minha amostra grátis de 10 segundos.",
     },
     {
-      id: "semanal",
-      name: "Pacote semanal",
-      quantity: "7 vídeos completos",
+      name: "Sete vídeos",
       price: "R$ 300",
-      unitNote: "R$ 42,85 por vídeo",
-      highlighted: true,
-      badge: "Mais escolhido",
-      features: [
-        "7 vídeos verticais 9:16 de 30 segundos",
-        "1 vídeo por dia para manter o perfil ativo",
-        "Amostra grátis antes de fechar o pacote",
-        "Prioridade na fila de produção",
-      ],
-      ctaText: "Quero o pacote semanal",
+      unitNote: "R$ 42,86 cada",
+      description: "Um por dia durante a semana, com prioridade na fila.",
+      ctaText: "Pedir a semana",
       whatsappMessage:
-        "Olá! Quero saber mais sobre o Pacote Semanal (7 vídeos por R$ 300) e testar a amostra grátis.",
+        "Olá! Quero saber mais sobre o pacote semanal (7 vídeos por R$ 300) e testar a amostra grátis.",
     },
     {
-      id: "mensal",
-      name: "Pacote mensal",
-      quantity: "30 vídeos completos",
+      name: "Trinta vídeos",
       price: "R$ 1.100",
-      unitNote: "R$ 36,66 por vídeo",
-      highlighted: false,
-      badge: "",
-      features: [
-        "30 vídeos verticais 9:16 de 30 segundos",
-        "Presença diária no mês inteiro",
-        "Direção visual consistente para sua marca",
-        "Atendimento direto no WhatsApp",
-      ],
-      ctaText: "Quero o pacote mensal",
+      unitNote: "R$ 36,67 cada",
+      description: "Um por dia o mês inteiro, todos com a mesma cara da sua marca.",
+      ctaText: "Pedir o mês",
       whatsappMessage:
-        "Olá! Tenho interesse no Pacote Mensal (30 vídeos por R$ 1.100) e quero começar pela amostra grátis.",
+        "Olá! Tenho interesse no pacote mensal (30 vídeos por R$ 1.100) e quero começar pela amostra grátis.",
     },
   ],
 
-  // 7. PROVA SOCIAL (PLACEHOLDERS EDITÁVEIS — SEM DEPOIMENTOS FALSOS)
-  socialProof: {
-    ratingValue: "5,0",
-    ratingLabel: "Avaliação média dos clientes",
-    ratingNote: "Editável em config.js conforme suas avaliações reais",
-    deliveryValue: "48h",
-    deliveryLabel: "Prazo médio de entrega",
-    approvalValue: "100%",
-    approvalLabel: "Aprovação antes do pagamento",
-    regionsLabel: "Bairros e regiões atendidas",
-    // PLACEHOLDER EDITÁVEL: substitua pelos bairros/cidades reais que você atende
-    regions: [
-      "Pinheiros",
-      "Vila Madalena",
-      "Moema",
-      "Itaim Bibi",
-      "Tatuapé",
-      "Jardins",
-      "Atendimento 100% online para todo o Brasil",
-    ],
-  },
-
-  // 8. PERGUNTAS FREQUENTES (FAQ)
+  // 6. PERGUNTAS FREQUENTES
   faq: [
     {
-      question: "Qual é o prazo de entrega?",
+      question: "Quanto tempo demora?",
       answer:
-        "Você recebe a amostra grátis de 10 segundos em até 2 dias úteis após enviar as fotos. Assim que aprovar e fizer o Pix, liberamos o vídeo completo de 30 segundos no mesmo dia.",
+        "A amostra chega em até 2 dias úteis depois que você manda as fotos. Aprovou e fez o Pix, o vídeo completo sai no mesmo dia.",
     },
     {
-      question: "Em qual formato recebo o vídeo?",
+      question: "Preciso aparecer ou gravar alguma coisa?",
       answer:
-        "Entregamos em MP4 vertical (9:16), em alta definição, pronto para publicar direto no Instagram Reels, TikTok, YouTube Shorts e WhatsApp Status — sem precisar editar nada.",
+        "Não. O vídeo sai das fotos dos seus pratos, produtos ou do seu espaço. Ninguém vai até aí e você não para o expediente.",
     },
     {
-      question: "Preciso aparecer no vídeo?",
+      question: "Em que formato o vídeo chega?",
       answer:
-        "Não. Todo o vídeo é produzido a partir das fotos dos seus pratos, produtos ou do seu espaço. Você não precisa gravar, falar para a câmera nem interromper o expediente.",
+        "MP4 vertical (9:16), em alta definição. É só baixar e postar no Reels, TikTok, Shorts ou Status do WhatsApp.",
     },
     {
-      question: "Como funciona o pagamento?",
+      question: "E se eu não gostar da amostra?",
       answer:
-        "100% via Pix e somente depois que você assistir e aprovar a amostra grátis de 10 segundos. Se não gostar do resultado, você não paga nada.",
+        "Você não paga nada. O Pix só acontece depois que você assistiu e aprovou.",
+    },
+    {
+      question: "Vocês atendem a minha cidade?",
+      answer:
+        "Sim. Tudo é feito pelo WhatsApp, então atendemos o Brasil inteiro.",
     },
   ],
 };
