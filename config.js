@@ -52,11 +52,8 @@ window.LUME_CONFIG = {
   // 3. FAIXA DE NICHOS (MARQUEE)
   niches: [
     "Hamburgueria",
-    "Confeitaria",
     "Pizzaria",
-    "Cafeteria",
-    "Clínica",
-    "Barbearia",
+    "Confeitaria",
   ],
 
   // 4. GALERIA "VÍDEOS RECENTES"
@@ -75,15 +72,6 @@ window.LUME_CONFIG = {
       featured: true,
     },
     {
-      id: "confeitaria-ganache",
-      title: "Fatia Ganache & Caramelo",
-      niche: "Confeitaria",
-      duration: "0:30",
-      videoUrl: "",
-      posterUrl: "assets/images/poster-confeitaria.jpg",
-      featured: false,
-    },
-    {
       id: "pizzaria-forno-lenha",
       title: "Napolitana no Forno a Lenha",
       niche: "Pizzaria",
@@ -93,30 +81,12 @@ window.LUME_CONFIG = {
       featured: false,
     },
     {
-      id: "cafeteria-especial",
-      title: "Espresso & Latte Art",
-      niche: "Cafeteria",
+      id: "confeitaria-ganache",
+      title: "Fatia Ganache & Caramelo",
+      niche: "Confeitaria",
       duration: "0:30",
       videoUrl: "",
-      posterUrl: "assets/images/poster-cafeteria.jpg",
-      featured: false,
-    },
-    {
-      id: "barbearia-classica",
-      title: "Corte Clássico & Navalha",
-      niche: "Barbearia",
-      duration: "0:30",
-      videoUrl: "",
-      posterUrl: "assets/images/poster-barbearia.jpg",
-      featured: false,
-    },
-    {
-      id: "clinica-estetica",
-      title: "Protocolo Facial Editorial",
-      niche: "Clínica",
-      duration: "0:30",
-      videoUrl: "",
-      posterUrl: "assets/images/poster-clinica.jpg",
+      posterUrl: "assets/images/poster-confeitaria.jpg",
       featured: false,
     },
   ],
