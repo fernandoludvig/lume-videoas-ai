@@ -15,16 +15,12 @@ Abra [`config.js`](./config.js) para personalizar:
 
 ## Como adicionar um vídeo
 
-1. Salve o arquivo vertical `9:16` em `assets/videos/` e as fotos originais em `assets/images/`.
+1. Salve o arquivo (vertical `9:16` ou horizontal `16:9`) em `assets/videos/` e as fotos originais em `assets/images/`.
 2. Em `config.js`, duplique um item de `videos` e preencha `videoUrl`, `posterUrl` e `sourceImages`.
 
 Itens com `videoUrl` vazio não aparecem no site. Para vídeo deitado (16:9), adicione `horizontal: true`.
 
 O clipe da tela inicial (`burger-hero.mp4`) é uma versão curta, sem áudio e mais leve do vídeo do burger.
-
-## Antes de divulgar
-
-Troque `whatsappNumber` em `config.js`: o número atual é fictício e todos os botões do site apontam para ele.
 
 ## Publicar na Vercel
 
