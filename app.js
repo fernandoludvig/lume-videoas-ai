@@ -251,13 +251,95 @@
               <h3 class="video-title">${item.title}</h3>
               <p class="video-niche">${item.niche}</p>
             </div>
+            ${
+              Array.isArray(item.sourceImages) && item.sourceImages.length > 0
+                ? `<div class="video-sources" aria-label="Fotos usadas como base para este vídeo">
+                    <div class="video-sources-head">
+                      <span class="video-sources-label">Baseado nestas fotos</span>
+                      <span class="video-sources-arrow">↑ Vídeo pronto</span>
+                    </div>
+                    <div class="video-sources-thumbs">
+                      ${item.sourceImages
+                        .map(
+                          (img) => `
+                        <button
+                          type="button"
+                          class="source-thumb-btn"
+                          data-lightbox-src="${img.src}"
+                          data-lightbox-caption="${img.label || item.title}"
+                          aria-label="Ampliar ${img.label || "foto original"}"
+                        >
+                          <img src="${img.src}" alt="${img.label || item.title}" loading="lazy" decoding="async" />
+                          ${img.label ? `<span class="source-thumb-caption">${img.label}</span>` : ""}
+                        </button>`
+                        )
+                        .join("")}
+                    </div>
+                  </div>`
+                : ""
+            }
           </article>
         `;
       })
       .join("");
 
     setupVideoInteractions(grid);
+    setupSourceLightbox(grid);
     observeReveals(grid);
+  }
+
+  let lightboxEl = null;
+
+  function ensureLightbox() {
+    if (lightboxEl) return lightboxEl;
+    lightboxEl = document.createElement("div");
+    lightboxEl.className = "photo-lightbox";
+    lightboxEl.hidden = true;
+    lightboxEl.setAttribute("role", "dialog");
+    lightboxEl.setAttribute("aria-modal", "true");
+    lightboxEl.setAttribute("aria-label", "Foto original usada como base");
+    lightboxEl.innerHTML = `
+      <div class="photo-lightbox-dialog">
+        <img class="photo-lightbox-img" src="" alt="" />
+        <div class="photo-lightbox-bar">
+          <span class="photo-lightbox-caption"></span>
+          <button type="button" class="photo-lightbox-close">Fechar</button>
+        </div>
+      </div>
+    `;
+
+    const close = () => {
+      lightboxEl.hidden = true;
+      document.body.style.overflow = "";
+    };
+
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl || e.target.closest(".photo-lightbox-close")) {
+        close();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lightboxEl.hidden) close();
+    });
+
+    document.body.appendChild(lightboxEl);
+    return lightboxEl;
+  }
+
+  function setupSourceLightbox(grid) {
+    grid.querySelectorAll(".source-thumb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lb = ensureLightbox();
+        const img = lb.querySelector(".photo-lightbox-img");
+        const caption = lb.querySelector(".photo-lightbox-caption");
+        img.src = btn.dataset.lightboxSrc;
+        img.alt = btn.dataset.lightboxCaption || "Foto original";
+        caption.textContent = btn.dataset.lightboxCaption || "Foto original";
+        lb.hidden = false;
+        document.body.style.overflow = "hidden";
+      });
+    });
   }
 
   function setupVideoInteractions(grid) {

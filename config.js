@@ -39,9 +39,8 @@ window.LUME_CONFIG = {
     ctaPrimary: "Pedir amostra grátis",
     ctaSecondary: "Ver vídeos",
     // Vídeo vertical (9:16) em loop mudo no fundo do hero.
-    // Coloque seu arquivo .mp4 em assets/videos/burger.mp4 (ou troque o caminho abaixo).
     backgroundVideo: "assets/videos/burger.mp4",
-    backgroundPoster: "assets/images/poster-burger.jpg",
+    backgroundPoster: "assets/images/burger-principal.jpg",
     metaSpecs: [
       "Formato 9:16",
       "Amostra 10s grátis",
@@ -59,17 +58,21 @@ window.LUME_CONFIG = {
   // 4. GALERIA "VÍDEOS RECENTES"
   // Para adicionar um vídeo novo, basta duplicar um bloco abaixo e informar
   // o caminho do arquivo .mp4 em `videoUrl` e a capa em `posterUrl`.
+  // Opcional: adicione `sourceImages` para mostrar as fotos originais usadas no vídeo.
   // Deixe `videoUrl: ""` nos slots que ainda estão aguardando vídeo.
   videos: [
     {
       id: "burger-artesanal",
       title: "Smash Burger Duplo",
       niche: "Hamburgueria",
-      duration: "0:30",
-      // Troque pelo arquivo do burger assim que subir para assets/videos/burger.mp4
+      duration: "0:08",
       videoUrl: "assets/videos/burger.mp4",
-      posterUrl: "assets/images/poster-burger.jpg",
+      posterUrl: "assets/images/burger-principal.jpg",
       featured: true,
+      sourceImages: [
+        { src: "assets/images/burger-principal.jpg", label: "Foto 01 · Burger" },
+        { src: "assets/images/burger-camadas.jpg", label: "Foto 02 · Camadas" },
+      ],
     },
     {
       id: "pizzaria-forno-lenha",
