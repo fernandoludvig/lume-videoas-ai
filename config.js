@@ -48,8 +48,8 @@ window.LUME_CONFIG = {
       id: "burger-artesanal",
       title: "Smash burger duplo",
       niche: "Hamburgueria",
-      duration: "10 segundos",
-      videoUrl: "assets/videos/burger.mp4",
+      duration: "6 segundos",
+      videoUrl: "assets/videos/burger-montagem.mp4",
       posterUrl: "assets/images/burger-principal.jpg",
       sourceImages: [
         { src: "assets/images/burger-principal.jpg", label: "Foto do burger pronto" },
