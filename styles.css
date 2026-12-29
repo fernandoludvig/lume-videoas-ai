@@ -467,10 +467,41 @@ button {
   color: var(--muted);
 }
 
+/* Vídeo deitado: linha inteira, fotos em cima no celular e ao lado no desktop */
+.video-card.is-wide {
+  grid-template-columns: 1fr;
+}
+
+.is-wide .video-sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.is-wide .source-thumb-btn img {
+  aspect-ratio: 3 / 2;
+}
+
+.is-wide .video-frame {
+  aspect-ratio: 16 / 9;
+}
+
 @media (min-width: 900px) {
   .examples {
     grid-template-columns: 1fr 1fr;
     gap: 72px clamp(32px, 5vw, 80px);
+  }
+
+  .video-card.is-wide {
+    grid-column: 1 / -1;
+  }
+
+  .video-card.is-wide:not(.no-photos) {
+    grid-template-columns: 1fr 3.6fr;
+  }
+
+  .is-wide .video-sources {
+    grid-template-columns: 1fr;
+    align-content: end;
   }
 }
 
@@ -844,6 +875,14 @@ button {
   aspect-ratio: 9 / 16;
   background: #000;
   border-radius: var(--radius);
+}
+
+.video-lightbox.is-wide .video-lightbox-dialog {
+  width: min(94vw, 1200px, calc((100svh - 110px) * 16 / 9));
+}
+
+.video-lightbox.is-wide .video-lightbox-player {
+  aspect-ratio: 16 / 9;
 }
 
 @media (prefers-reduced-motion: reduce) {

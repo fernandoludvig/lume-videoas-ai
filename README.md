@@ -18,7 +18,7 @@ Abra [`config.js`](./config.js) para personalizar:
 1. Salve o arquivo vertical `9:16` em `assets/videos/` e as fotos originais em `assets/images/`.
 2. Em `config.js`, duplique um item de `videos` e preencha `videoUrl`, `posterUrl` e `sourceImages`.
 
-Itens com `videoUrl` vazio não aparecem no site. O bolo de confeitaria está cadastrado assim, esperando o vídeo.
+Itens com `videoUrl` vazio não aparecem no site. Para vídeo deitado (16:9), adicione `horizontal: true`.
 
 O clipe da tela inicial (`burger-hero.mp4`) é uma versão curta, sem áudio e mais leve do vídeo do burger.
 

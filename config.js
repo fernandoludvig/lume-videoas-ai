@@ -42,6 +42,7 @@ window.LUME_CONFIG = {
   // 3. EXEMPLOS
   // Para adicionar um vídeo, duplique um bloco e informe o .mp4 em `videoUrl`,
   // a capa em `posterUrl` e as fotos originais em `sourceImages`.
+  // Vídeo deitado (16:9)? Adicione `horizontal: true` e ele ocupa a linha inteira.
   // Itens com `videoUrl: ""` ficam guardados aqui e não aparecem no site.
   videos: [
     {
@@ -69,12 +70,17 @@ window.LUME_CONFIG = {
       ],
     },
     {
-      id: "confeitaria-ganache",
-      title: "Bolo com ganache e caramelo",
+      id: "confeitaria-bolo-morango",
+      title: "Bolo de chocolate com morangos",
       niche: "Confeitaria",
-      duration: "",
-      videoUrl: "",
-      posterUrl: "assets/images/poster-confeitaria.jpg",
+      duration: "29 segundos",
+      horizontal: true,
+      videoUrl: "assets/videos/bolo.mp4",
+      posterUrl: "assets/images/bolo-capa.jpg",
+      sourceImages: [
+        { src: "assets/images/bolo-principal.jpg", label: "Foto do bolo pronto" },
+        { src: "assets/images/bolo-morango.jpg", label: "Foto do morango" },
+      ],
     },
   ],
 

@@ -82,7 +82,7 @@
         const photos = item.sourceImages || [];
         const details = [item.niche, item.duration].filter(Boolean).join(", ");
         return `
-          <article class="video-card ${photos.length ? "" : "no-photos"}" data-video-id="${item.id}">
+          <article class="video-card ${photos.length ? "" : "no-photos"} ${item.horizontal ? "is-wide" : ""}" data-video-id="${item.id}">
             ${
               photos.length
                 ? `<div class="video-sources">
@@ -365,6 +365,7 @@
       sourceVideo.pause();
     }
 
+    modal.classList.toggle("is-wide", Boolean(item.horizontal));
     titleEl.textContent = item.title || "";
     nicheEl.textContent = item.niche || "";
     player.poster = item.posterUrl || "";
