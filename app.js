@@ -364,14 +364,10 @@
             video.addEventListener(
               "error",
               () => {
-                // Caso o .mp4 ainda não tenha sido enviado, mantém o poster limpo
+                // Em caso de falha de rede/bloqueio, mantém o poster limpo sem quebrar o card
                 frame.dataset.videoBroken = "true";
                 const btn = frame.querySelector(".video-play-btn");
                 if (btn) btn.remove();
-                const note = document.createElement("span");
-                note.className = "video-slot-note";
-                note.textContent = "Aguardando assets/videos/burger.mp4";
-                frame.appendChild(note);
               },
               { once: true }
             );
