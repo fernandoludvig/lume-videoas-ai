@@ -1,25 +1,30 @@
 # Lume Vídeos IA
 
-Site one-page editorial da **Lume Vídeos IA**, pronto para publicar na Vercel sem etapa de build.
+Site one-page da **Lume Vídeos IA**, pronto para publicar na Vercel sem etapa de build.
 
 ## Como editar tudo em um único arquivo
 
 Abra [`config.js`](./config.js) para personalizar:
 
 - **WhatsApp, e-mail e redes sociais** (`contact`)
-- **Vídeo do Hero** (`hero.backgroundVideo` e `hero.backgroundPoster`)
-- **Galeria "Vídeos recentes"** (`videos` — basta adicionar/editar objetos no array)
+- **Tela inicial** (`hero`: título, clipe em `video`, capa em `poster` e a foto de origem em `sourcePhoto`)
+- **Exemplos** (`videos`, basta adicionar ou editar objetos no array)
+- **Como funciona** (`steps`)
 - **Preços e mensagens prontas do WhatsApp** (`pricing`)
-- **Prova social e bairros atendidos** (`socialProof`)
 - **Perguntas frequentes** (`faq`)
 
-## Como adicionar o vídeo do burger (e novos vídeos)
+## Como adicionar um vídeo
 
-1. Salve o arquivo vertical `9:16` em `assets/videos/burger.mp4`.
-2. Ele já está apontado no Hero e no primeiro card da galeria em `config.js`.
-3. Para adicionar mais vídeos nos outros slots, salve o `.mp4` em `assets/videos/` e preencha `videoUrl` no item correspondente em `config.js`.
+1. Salve o arquivo vertical `9:16` em `assets/videos/` e as fotos originais em `assets/images/`.
+2. Em `config.js`, duplique um item de `videos` e preencha `videoUrl`, `posterUrl` e `sourceImages`.
 
-> Enquanto um slot estiver sem arquivo `.mp4`, o site exibe automaticamente a imagem de capa (`posterUrl`) sem quebrar o layout.
+Itens com `videoUrl` vazio não aparecem no site. O bolo de confeitaria está cadastrado assim, esperando o vídeo.
+
+O clipe da tela inicial (`burger-hero.mp4`) é uma versão curta, sem áudio e mais leve do vídeo do burger.
+
+## Antes de divulgar
+
+Troque `whatsappNumber` em `config.js`: o número atual é fictício e todos os botões do site apontam para ele.
 
 ## Publicar na Vercel
 
