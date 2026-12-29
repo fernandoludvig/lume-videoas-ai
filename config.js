@@ -18,7 +18,7 @@ window.LUME_CONFIG = {
     whatsappDisplay: "(48) 98486-9946",
     whatsappDefaultMessage:
       "Olá! Quero pedir minha amostra grátis de 10 segundos para o meu negócio.",
-    email: "contato@lumevideosia.com.br",
+    email: "contatolumevideosia@gmail.com",
     instagramHandle: "@lumevideosia",
     instagramUrl: "https://instagram.com/lumevideosia",
     tiktokHandle: "@lumevideosia",
