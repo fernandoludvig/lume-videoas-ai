@@ -14,9 +14,8 @@ window.LUME_CONFIG = {
 
   contact: {
     // Formato internacional sem espaços ou símbolos: 55 + DDD + número
-    // PLACEHOLDER: troque pelo seu número real de WhatsApp
-    whatsappNumber: "5511999999999",
-    whatsappDisplay: "(11) 99999-9999",
+    whatsappNumber: "5548984869946",
+    whatsappDisplay: "(48) 98486-9946",
     whatsappDefaultMessage:
       "Olá! Quero pedir minha amostra grátis de 10 segundos para o meu negócio.",
     email: "contato@lumevideosia.com.br",
@@ -30,7 +29,7 @@ window.LUME_CONFIG = {
   hero: {
     title: "Você manda a foto do prato. A gente devolve o vídeo.",
     subtitle:
-      "Vídeo vertical de 30 segundos para Reels, TikTok e Status, feito com IA a partir das fotos que já estão no seu celular. A amostra de 10 segundos é grátis.",
+      "Vídeo de 30 segundos para iFood, Instagram e TikTok, vertical ou horizontal, feito com IA a partir das fotos que já estão no seu celular. A amostra de 10 segundos é grátis.",
     ctaPrimary: "Pedir amostra grátis",
     ctaSecondary: "Ver exemplos",
     // Clipe vertical (9:16), mudo e leve. Fica ao lado da foto que deu origem a ele.
@@ -147,9 +146,9 @@ window.LUME_CONFIG = {
         "Não. O vídeo sai das fotos dos seus pratos, produtos ou do seu espaço. Ninguém vai até aí e você não para o expediente.",
     },
     {
-      question: "Em que formato o vídeo chega?",
+      question: "Onde posso usar o vídeo?",
       answer:
-        "MP4 vertical (9:16), em alta definição. É só baixar e postar no Reels, TikTok, Shorts ou Status do WhatsApp.",
+        "No iFood, no Instagram e no TikTok, e também no Shorts e no Status do WhatsApp. Chega em MP4, em alta definição, vertical (9:16) ou horizontal (16:9). É só dizer onde vai postar.",
     },
     {
       question: "E se eu não gostar da amostra?",
