@@ -224,7 +224,7 @@ window.LUME_CONFIG = {
     {
       question: "Por que usar vídeo com IA em vez de gravar de verdade?",
       answer:
-        "Gravar de verdade é ótimo quando você tem tempo, equipe e orçamento. O vídeo com IA parte da foto real do seu produto e fica pronto rápido, sem fechar a loja, montar cenário ou parar a cozinha. É um jeito barato de testar vários sabores e postar com frequência.",
+        "Gravar de verdade é ótimo quando você tem tempo, equipe e orçamento. O vídeo com IA parte da foto real do seu produto, ou só da sua ideia, e fica pronto rápido, sem fechar a loja, montar cenário ou parar a cozinha. É um jeito barato de testar vários sabores e postar com frequência.",
     },
     {
       question: "Não tenho foto. Dá para fazer mesmo assim?",
