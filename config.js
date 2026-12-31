@@ -222,6 +222,11 @@ window.LUME_CONFIG = {
         "A amostra chega em até 2 dias úteis depois que você manda as fotos ou a ideia. Aprovou e fez o Pix, o vídeo completo sai no mesmo dia.",
     },
     {
+      question: "Por que usar vídeo com IA em vez de gravar de verdade?",
+      answer:
+        "Gravar de verdade é ótimo quando você tem tempo, equipe e orçamento. O vídeo com IA parte da foto real do seu produto e fica pronto rápido, sem fechar a loja, montar cenário ou parar a cozinha. É um jeito barato de testar vários sabores e postar com frequência.",
+    },
+    {
       question: "Não tenho foto. Dá para fazer mesmo assim?",
       answer:
         "Dá. A gente cria o vídeo do zero, com personagem, cenário e história, como os desenhos animados que estão nos exemplos. Basta contar no WhatsApp o que você vende e o que quer mostrar.",
