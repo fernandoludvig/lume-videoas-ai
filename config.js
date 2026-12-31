@@ -122,6 +122,19 @@ window.LUME_CONFIG = {
         stills: ["assets/globo/pizzaiolo-1.jpg", "assets/globo/pizzaiolo-2.jpg"],
       },
     },
+    {
+      id: "sushi-desenho",
+      title: "O sushi que apareceu na geladeira",
+      niche: "Restaurante japonês, em desenho animado",
+      duration: "10 segundos",
+      onlyGlobe: true,
+      videoUrl: "assets/videos/sushi-desenho.mp4",
+      posterUrl: "assets/images/sushi-capa.jpg",
+      globe: {
+        clip: "assets/globo/sushi.mp4",
+        stills: ["assets/globo/sushi-1.jpg", "assets/globo/sushi-2.jpg"],
+      },
+    },
   ],
 
   // Textos da seção do globo
