@@ -74,10 +74,20 @@
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v14l11-7-11-7Z"/></svg>';
 
   function renderGallery() {
-    const grid = document.getElementById("video-grid");
+    const shown = cfg.videos.filter((item) => item.videoUrl && !item.onlyGlobe);
+    renderCards("video-grid", shown.filter((item) => !item.fromScratch));
 
-    grid.innerHTML = cfg.videos
-      .filter((item) => item.videoUrl && !item.onlyGlobe)
+    document.getElementById("scratch-heading").textContent = cfg.scratch.title;
+    document.getElementById("scratch-subtitle").textContent = cfg.scratch.subtitle;
+    renderCards("scratch-grid", shown.filter((item) => item.fromScratch));
+
+    const section = document.getElementById("videos");
+    setupVideoInteractions(section);
+    setupSourceLightbox(section);
+  }
+
+  function renderCards(gridId, items) {
+    document.getElementById(gridId).innerHTML = items
       .map((item) => {
         const photos = item.sourceImages || [];
         const details = [item.niche, item.duration].filter(Boolean).join(", ");
@@ -117,7 +127,7 @@
                 loop
                 playsinline
                 preload="none"
-                data-src="${item.videoUrl}"
+                data-src="${item.fromScratch && item.globe ? item.globe.clip : item.videoUrl}"
               ></video>
               <span class="video-play-btn" aria-hidden="true">${PLAY_ICON} Ver com som</span>
             </div>
@@ -128,9 +138,6 @@
           </article>`;
       })
       .join("");
-
-    setupVideoInteractions(grid);
-    setupSourceLightbox(grid);
   }
 
   let lightboxEl = null;

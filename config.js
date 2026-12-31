@@ -29,7 +29,7 @@ window.LUME_CONFIG = {
   hero: {
     title: "Você manda a foto do prato. A gente devolve o vídeo.",
     subtitle:
-      "Vídeo de 30 segundos para iFood, Instagram e TikTok, vertical ou horizontal, feito com IA a partir das fotos que já estão no seu celular. A amostra de 10 segundos é grátis.",
+      "E se não tiver foto, a gente cria do zero, com personagem e história. Vídeos de 30 segundos feitos com IA para iFood, Instagram e TikTok. A amostra de 10 segundos é grátis.",
     ctaPrimary: "Pedir amostra grátis",
     ctaSecondary: "Ver exemplos",
     // Clipe vertical (9:16), mudo e leve. Fica ao lado da foto que deu origem a ele.
@@ -44,6 +44,7 @@ window.LUME_CONFIG = {
   // Vídeo deitado (16:9)? Adicione `horizontal: true` e ele ocupa a linha inteira.
   // Itens com `videoUrl: ""` ficam guardados aqui e não aparecem no site.
   // `globe` coloca o vídeo no globo 3D (clipe curto e mudo, mais cenas paradas).
+  // `fromScratch: true` leva o vídeo para o bloco "criado do zero" (usa o clipe do `globe`).
   // `onlyGlobe: true` mostra o vídeo só no globo, fora da lista de exemplos.
   videos: [
     {
@@ -114,7 +115,7 @@ window.LUME_CONFIG = {
       niche: "Pizzaria, em desenho animado",
       duration: "13 segundos",
       horizontal: true,
-      onlyGlobe: true,
+      fromScratch: true,
       videoUrl: "assets/videos/pizzaiolo-desenho.mp4",
       posterUrl: "assets/images/pizzaiolo-capa.jpg",
       globe: {
@@ -127,7 +128,7 @@ window.LUME_CONFIG = {
       title: "O sushi que apareceu na geladeira",
       niche: "Restaurante japonês, em desenho animado",
       duration: "10 segundos",
-      onlyGlobe: true,
+      fromScratch: true,
       videoUrl: "assets/videos/sushi-desenho.mp4",
       posterUrl: "assets/images/sushi-capa.jpg",
       globe: {
@@ -140,7 +141,7 @@ window.LUME_CONFIG = {
       title: "Lili e o burger da madrugada",
       niche: "Hamburgueria, em desenho animado",
       duration: "21 segundos",
-      onlyGlobe: true,
+      fromScratch: true,
       videoUrl: "assets/videos/lili-burger.mp4",
       posterUrl: "assets/images/lili-burger-capa.jpg",
       globe: {
@@ -149,6 +150,13 @@ window.LUME_CONFIG = {
       },
     },
   ],
+
+  // Textos do bloco de vídeos criados do zero
+  scratch: {
+    title: "Sem foto? A gente cria do zero",
+    subtitle:
+      "Você conta a ideia e a gente inventa o personagem, o cenário e a história. Estes três nasceram assim, sem nenhuma foto.",
+  },
 
   // Textos da seção do globo
   globe: {
@@ -159,14 +167,14 @@ window.LUME_CONFIG = {
   // 4. COMO FUNCIONA
   steps: [
     {
-      title: "Mande as fotos",
+      title: "Mande as fotos ou a ideia",
       description:
-        "Pelo WhatsApp mesmo, tiradas do celular. Três já bastam: o prato, o balcão, o forno, o que você quiser mostrar.",
+        "Pelo WhatsApp mesmo. Três fotos do celular já bastam: o prato, o balcão, o forno. Sem foto, conte o que você vende e a história que quer ver.",
     },
     {
       title: "Veja a amostra",
       description:
-        "Em até 2 dias úteis chegam 10 segundos prontos, com o seu produto. Não custa nada.",
+        "Em até 2 dias úteis chegam 10 segundos prontos, feitos para o seu negócio. Não custa nada.",
     },
     {
       title: "Gostou? Aí você paga",
@@ -211,12 +219,17 @@ window.LUME_CONFIG = {
     {
       question: "Quanto tempo demora?",
       answer:
-        "A amostra chega em até 2 dias úteis depois que você manda as fotos. Aprovou e fez o Pix, o vídeo completo sai no mesmo dia.",
+        "A amostra chega em até 2 dias úteis depois que você manda as fotos ou a ideia. Aprovou e fez o Pix, o vídeo completo sai no mesmo dia.",
+    },
+    {
+      question: "Não tenho foto. Dá para fazer mesmo assim?",
+      answer:
+        "Dá. A gente cria o vídeo do zero, com personagem, cenário e história, como os desenhos animados que estão nos exemplos. Basta contar no WhatsApp o que você vende e o que quer mostrar.",
     },
     {
       question: "Preciso aparecer ou gravar alguma coisa?",
       answer:
-        "Não. O vídeo sai das fotos dos seus pratos, produtos ou do seu espaço. Ninguém vai até aí e você não para o expediente.",
+        "Não. O vídeo sai das fotos dos seus pratos e do seu espaço, ou é criado do zero a partir da sua ideia. Ninguém vai até aí e você não para o expediente.",
     },
     {
       question: "Onde posso usar o vídeo?",

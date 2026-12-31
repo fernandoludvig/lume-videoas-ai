@@ -505,6 +505,42 @@ button {
   }
 }
 
+/* Vídeos criados do zero: verticais lado a lado, o deitado embaixo no celular */
+.scratch {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+
+.scratch-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 14px;
+}
+
+.scratch-row .video-card {
+  grid-template-columns: 1fr;
+}
+
+.scratch-row .is-wide {
+  grid-column: 1 / -1;
+}
+
+/* No desktop os três ficam na mesma altura: a largura segue a proporção do vídeo */
+@media (min-width: 900px) {
+  .scratch-row {
+    display: flex;
+    gap: 24px;
+  }
+
+  .scratch-row .video-card {
+    flex: 9 1 0;
+    min-width: 0;
+  }
+
+  .scratch-row .video-card.is-wide {
+    flex-grow: 28.44; /* (16 / 9) / (9 / 16) x 9 */
+  }
+}
+
 /* Globo 3D */
 .section-globe {
   overflow: hidden;
