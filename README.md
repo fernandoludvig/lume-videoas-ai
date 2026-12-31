@@ -9,6 +9,7 @@ Abra [`config.js`](./config.js) para personalizar:
 - **WhatsApp, e-mail e redes sociais** (`contact`)
 - **Tela inicial** (`hero`: título, clipe em `video`, capa em `poster` e a foto de origem em `sourcePhoto`)
 - **Exemplos** (`videos`, basta adicionar ou editar objetos no array)
+- **Globo 3D** (`globe` para os textos; os vídeos vêm do próprio array `videos`)
 - **Como funciona** (`steps`)
 - **Preços e mensagens prontas do WhatsApp** (`pricing`)
 - **Perguntas frequentes** (`faq`)
@@ -19,6 +20,18 @@ Abra [`config.js`](./config.js) para personalizar:
 2. Em `config.js`, duplique um item de `videos` e preencha `videoUrl`, `posterUrl` e `sourceImages`.
 
 Itens com `videoUrl` vazio não aparecem no site. Para vídeo deitado (16:9), adicione `horizontal: true`.
+
+## Como colocar um vídeo no globo
+
+O globo usa um clipe curto e leve, para carregar rápido, e abre o vídeo completo no clique. Gere os arquivos com o ffmpeg (para vídeo deitado, troque `360:640` por `640:360`):
+
+```bash
+ffmpeg -ss 0 -t 8 -i assets/videos/novo.mp4 -an -vf "scale=360:640,fps=24" -c:v libx264 -crf 28 -pix_fmt yuv420p -movflags +faststart assets/globo/novo.mp4
+ffmpeg -ss 2 -i assets/videos/novo.mp4 -frames:v 1 -vf "scale=360:640" -q:v 4 assets/globo/novo-1.jpg
+ffmpeg -ss 6 -i assets/videos/novo.mp4 -frames:v 1 -vf "scale=360:640" -q:v 4 assets/globo/novo-2.jpg
+```
+
+Depois preencha `globe: { clip, stills }` no item do vídeo em `config.js`. Com `onlyGlobe: true` ele aparece só no globo, fora da lista de exemplos.
 
 O clipe da tela inicial (`burger-hero.mp4`) é uma versão curta, sem áudio e mais leve do vídeo do burger.
 

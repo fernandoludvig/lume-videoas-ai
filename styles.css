@@ -505,6 +505,172 @@ button {
   }
 }
 
+/* Globo 3D */
+.section-globe {
+  overflow: hidden;
+  background: var(--white);
+  color: var(--black);
+}
+
+.section-globe .section-head {
+  margin-bottom: 12px;
+}
+
+.section-globe .section-head p {
+  color: var(--ink-muted);
+}
+
+.globe-box {
+  position: relative;
+  height: clamp(420px, 108vw, 820px);
+  background: radial-gradient(circle closest-side, #fbeecb 0%, #fdf7e6 62%, var(--white) 100%);
+}
+
+.globe-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.globe-box canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+.globe-box canvas.is-over {
+  cursor: pointer;
+}
+
+.globe-box canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.globe-clip {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.globe-tip,
+.globe-hint {
+  position: absolute;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.globe-tip {
+  top: 0;
+  left: 0;
+}
+
+.globe-hint {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.globe-tip[hidden],
+.globe-hint[hidden] {
+  display: none;
+}
+
+.globe-controls {
+  position: absolute;
+  right: clamp(18px, 4vw, 48px);
+  bottom: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.globe-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--black);
+  color: var(--white);
+}
+
+.globe-controls button:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.globe-controls svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+.globe-box.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  height: 100dvh;
+}
+
+.globe-box.is-full canvas {
+  touch-action: none;
+}
+
+.globe-lock {
+  overflow: hidden;
+}
+
+.globe-fallback {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.globe-fallback img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.globe-fallback span {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .globe-box {
+    height: calc(100vw + 120px);
+  }
+
+  /* No celular o zoom é com dois dedos */
+  .globe-controls [data-globe-in],
+  .globe-controls [data-globe-out] {
+    display: none;
+  }
+
+  .globe-hint {
+    left: 18px;
+    transform: none;
+  }
+}
+
 /* Como funciona */
 .section-steps {
   background: var(--gold);
@@ -513,7 +679,8 @@ button {
 
 .section-steps :focus-visible,
 .section-pricing :focus-visible,
-.section-faq :focus-visible {
+.section-faq :focus-visible,
+.section-globe :focus-visible {
   outline-color: var(--black);
 }
 
