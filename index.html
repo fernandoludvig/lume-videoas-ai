@@ -120,6 +120,31 @@
         </div>
       </section>
 
+      <section class="section section-globe" id="globo" aria-labelledby="globe-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="globe-heading">Gire o globo e escolha um vídeo</h2>
+            <p id="globe-subtitle"></p>
+          </div>
+        </div>
+        <div class="globe-box" id="globe-box">
+          <canvas tabindex="0" role="application" aria-label="Globo 3D com os vídeos. As setas giram e Enter abre o vídeo do centro."></canvas>
+          <div class="globe-tip" aria-hidden="true" hidden></div>
+          <p class="globe-hint">Arraste para girar, clique para assistir</p>
+          <div class="globe-controls">
+            <button type="button" data-globe-full aria-label="Tela cheia" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
+            </button>
+            <button type="button" data-globe-in aria-label="Aproximar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+            <button type="button" data-globe-out aria-label="Afastar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <section class="section section-steps" id="como-funciona" aria-labelledby="steps-heading">
         <div class="container steps-layout">
           <div>
@@ -186,6 +211,7 @@
     </footer>
 
     <script src="config.js"></script>
+    <script src="globe.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

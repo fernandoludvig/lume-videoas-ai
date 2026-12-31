@@ -77,7 +77,7 @@
     const grid = document.getElementById("video-grid");
 
     grid.innerHTML = cfg.videos
-      .filter((item) => item.videoUrl)
+      .filter((item) => item.videoUrl && !item.onlyGlobe)
       .map((item) => {
         const photos = item.sourceImages || [];
         const details = [item.niche, item.duration].filter(Boolean).join(", ");
@@ -277,6 +277,7 @@
 
   let videoModalEl = null;
   let activeSourceVideo = null;
+  let onModalClose = null;
 
   const SOUND_ON_ICON =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02ZM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77Z"/></svg>';
@@ -337,6 +338,9 @@
         activeSourceVideo.play().catch(() => {});
       }
       activeSourceVideo = null;
+      const afterClose = onModalClose;
+      onModalClose = null;
+      if (afterClose) afterClose();
     };
 
     videoModalEl.addEventListener("click", (e) => {
@@ -354,8 +358,9 @@
     return videoModalEl;
   }
 
-  function openVideoModal(item, sourceVideo) {
+  function openVideoModal(item, sourceVideo, afterClose) {
     const modal = ensureVideoModal();
+    onModalClose = afterClose || null;
     const player = modal.querySelector(".video-lightbox-player");
     const titleEl = modal.querySelector(".video-lightbox-title");
     const nicheEl = modal.querySelector(".video-lightbox-niche");
@@ -409,7 +414,39 @@
   }
 
   // ==========================================================================
-  // 4. COMO FUNCIONA, PREÇOS, DÚVIDAS E RODAPÉ
+  // 4. GLOBO 3D COM TODOS OS VÍDEOS (desenho e interação em globe.js)
+  // ==========================================================================
+  function initGlobe() {
+    const items = cfg.videos.filter((item) => item.videoUrl && item.globe);
+    const box = document.getElementById("globe-box");
+    document.getElementById("globe-heading").textContent = cfg.globe.title;
+    document.getElementById("globe-subtitle").textContent = cfg.globe.subtitle;
+
+    const open = (item, afterClose) => {
+      openVideoModal(item, null, afterClose);
+      videoModalEl.querySelector("[data-close-modal]").focus();
+    };
+    if (window.createLumeGlobe(box, items, { onOpen: open })) return;
+
+    // Navegador sem WebGL: os mesmos vídeos em uma grade simples
+    box.className = "container globe-fallback";
+    box.innerHTML = items
+      .map(
+        (item, i) => `
+        <button type="button" data-index="${i}">
+          <img src="${item.posterUrl}" alt="" loading="lazy" />
+          <span>${item.title}</span>
+        </button>`
+      )
+      .join("");
+    box.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (btn) open(items[btn.dataset.index], () => btn.focus());
+    });
+  }
+
+  // ==========================================================================
+  // 5. COMO FUNCIONA, PREÇOS, DÚVIDAS E RODAPÉ
   // ==========================================================================
   function initSteps() {
     document.getElementById("steps-list").innerHTML = cfg.steps
@@ -476,6 +513,7 @@
   initHeader();
   initHero();
   renderGallery();
+  initGlobe();
   initSteps();
   initPricing();
   initFaq();

@@ -43,6 +43,8 @@ window.LUME_CONFIG = {
   // a capa em `posterUrl` e as fotos originais em `sourceImages`.
   // Vídeo deitado (16:9)? Adicione `horizontal: true` e ele ocupa a linha inteira.
   // Itens com `videoUrl: ""` ficam guardados aqui e não aparecem no site.
+  // `globe` coloca o vídeo no globo 3D (clipe curto e mudo, mais cenas paradas).
+  // `onlyGlobe: true` mostra o vídeo só no globo, fora da lista de exemplos.
   videos: [
     {
       id: "burger-artesanal",
@@ -55,6 +57,10 @@ window.LUME_CONFIG = {
         { src: "assets/images/burger-principal.jpg", label: "Foto do burger pronto" },
         { src: "assets/images/burger-camadas.jpg", label: "Foto das camadas" },
       ],
+      globe: {
+        clip: "assets/globo/burger.mp4",
+        stills: ["assets/globo/burger-1.jpg", "assets/globo/burger-2.jpg"],
+      },
     },
     {
       id: "pizzaria-forno-lenha",
@@ -67,6 +73,10 @@ window.LUME_CONFIG = {
         { src: "assets/images/pizza-principal.jpg", label: "Foto da fatia" },
         { src: "assets/images/pizza-no-forno.jpg", label: "Foto no forno" },
       ],
+      globe: {
+        clip: "assets/globo/pizza-forno.mp4",
+        stills: ["assets/globo/pizza-forno-1.jpg", "assets/globo/pizza-forno-2.jpg"],
+      },
     },
     {
       id: "confeitaria-bolo-morango",
@@ -80,8 +90,45 @@ window.LUME_CONFIG = {
         { src: "assets/images/bolo-principal.jpg", label: "Foto do bolo pronto" },
         { src: "assets/images/bolo-morango.jpg", label: "Foto do morango" },
       ],
+      globe: {
+        clip: "assets/globo/bolo.mp4",
+        stills: ["assets/globo/bolo-1.jpg", "assets/globo/bolo-2.jpg"],
+      },
+    },
+    {
+      id: "pizzaria-queijo-puxando",
+      title: "Pizza com queijo puxando",
+      niche: "Pizzaria",
+      duration: "15 segundos",
+      onlyGlobe: true,
+      videoUrl: "assets/videos/pizza-queijo.mp4",
+      posterUrl: "assets/images/pizza-queijo-capa.jpg",
+      globe: {
+        clip: "assets/globo/pizza-queijo.mp4",
+        stills: ["assets/globo/pizza-queijo-1.jpg", "assets/globo/pizza-queijo-2.jpg"],
+      },
+    },
+    {
+      id: "pizzaria-desenho",
+      title: "O pizzaiolo que voltou a vender",
+      niche: "Pizzaria, em desenho animado",
+      duration: "13 segundos",
+      horizontal: true,
+      onlyGlobe: true,
+      videoUrl: "assets/videos/pizzaiolo-desenho.mp4",
+      posterUrl: "assets/images/pizzaiolo-capa.jpg",
+      globe: {
+        clip: "assets/globo/pizzaiolo.mp4",
+        stills: ["assets/globo/pizzaiolo-1.jpg", "assets/globo/pizzaiolo-2.jpg"],
+      },
     },
   ],
+
+  // Textos da seção do globo
+  globe: {
+    title: "Gire o globo e escolha um vídeo",
+    subtitle: "Todos os vídeos que já fizemos, em 3D. Clique em qualquer um para assistir com som.",
+  },
 
   // 4. COMO FUNCIONA
   steps: [
