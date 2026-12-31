@@ -135,6 +135,19 @@ window.LUME_CONFIG = {
         stills: ["assets/globo/sushi-1.jpg", "assets/globo/sushi-2.jpg"],
       },
     },
+    {
+      id: "lili-burger",
+      title: "Lili e o burger da madrugada",
+      niche: "Hamburgueria, em desenho animado",
+      duration: "21 segundos",
+      onlyGlobe: true,
+      videoUrl: "assets/videos/lili-burger.mp4",
+      posterUrl: "assets/images/lili-burger-capa.jpg",
+      globe: {
+        clip: "assets/globo/lili-burger.mp4",
+        stills: ["assets/globo/lili-burger-1.jpg", "assets/globo/lili-burger-2.jpg"],
+      },
+    },
   ],
 
   // Textos da seção do globo
