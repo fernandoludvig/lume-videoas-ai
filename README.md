@@ -19,6 +19,8 @@ Abra [`config.js`](./config.js) para personalizar:
 1. Salve o arquivo (vertical `9:16` ou horizontal `16:9`) em `assets/videos/` e as fotos originais em `assets/images/`.
 2. Em `config.js`, duplique um item de `videos` e preencha `videoUrl`, `posterUrl` e `sourceImages`.
 
+Vídeo sem foto de origem? Adicione `fromScratch: true` e ele vai para o bloco "criado do zero", que usa o clipe leve do `globe` (veja abaixo).
+
 Itens com `videoUrl` vazio não aparecem no site. Para vídeo deitado (16:9), adicione `horizontal: true`.
 
 ## Como colocar um vídeo no globo
